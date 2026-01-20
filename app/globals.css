@@ -1,26 +1,220 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm earth tone palette */
+  --cream: #FDF6E3;
+  --cream-dark: #F5ECD7;
+  --warm-brown: #8B6914;
+  --espresso: #3D2914;
+  --soft-orange: #E8A849;
+  --terracotta: #C17F59;
+  --sage: #9CAF88;
+  --dusty-rose: #D4A5A5;
+
+  /* Core colors */
+  --background: var(--cream);
+  --foreground: var(--espresso);
+  --card-bg: #FFFFFF;
+  --card-border: rgba(139, 105, 20, 0.15);
+
+  /* Button colors */
+  --button-primary: var(--warm-brown);
+  --button-primary-hover: #A07B18;
+  --button-secondary: var(--cream-dark);
+  --button-secondary-hover: #EDE3CC;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-source-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+/* Quiz Card Container */
+.quiz-card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  box-shadow:
+    0 4px 6px -1px rgba(61, 41, 20, 0.1),
+    0 10px 20px -5px rgba(61, 41, 20, 0.08);
+  border: 1px solid var(--card-border);
+  padding: 2.5rem;
+  max-width: 600px;
+  width: 100%;
+}
+
+/* Primary Button */
+.btn-primary {
+  background: var(--button-primary);
+  color: white;
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.125rem;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(139, 105, 20, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--button-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(139, 105, 20, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Answer Button */
+.btn-answer {
+  background: var(--card-bg);
+  color: var(--espresso);
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  border: 2px solid var(--card-border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.btn-answer:hover {
+  border-color: var(--warm-brown);
+  background: var(--cream);
+  transform: translateX(4px);
+}
+
+.btn-answer:active {
+  transform: translateX(2px);
+}
+
+/* Progress Indicator */
+.progress-bar {
+  background: var(--cream-dark);
+  border-radius: 50px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, var(--warm-brown) 0%, var(--soft-orange) 100%);
+  height: 100%;
+  border-radius: 50px;
+  transition: width 0.3s ease;
+}
+
+/* Results Cards */
+.result-card-main {
+  background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 2px solid var(--warm-brown);
+  text-align: center;
+}
+
+.result-card-secondary {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 1.25rem;
+  border: 1px solid var(--card-border);
+  text-align: center;
+}
+
+.result-card-wildcard {
+  background: linear-gradient(135deg, #FFF8E7 0%, #FDF6E3 100%);
+  border-radius: 16px;
+  padding: 1.25rem;
+  border: 2px dashed var(--soft-orange);
+  text-align: center;
+}
+
+/* Emoji styling */
+.emoji-large {
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.emoji-medium {
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+/* Coffee cup icon for start screen */
+.coffee-icon {
+  font-size: 5rem;
+  filter: drop-shadow(0 4px 8px rgba(139, 105, 20, 0.2));
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .quiz-card {
+    padding: 1.5rem;
+    border-radius: 20px;
+    margin: 0 1rem;
+  }
+
+  .btn-primary {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .btn-answer {
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .emoji-large {
+    font-size: 3rem;
+  }
+
+  .emoji-medium {
+    font-size: 2rem;
+  }
+
+  .coffee-icon {
+    font-size: 4rem;
+  }
 }
